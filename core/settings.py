@@ -180,3 +180,10 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 50 * 1024 * 1024
 FILE_UPLOAD_MAX_MEMORY_SIZE = 2 * 1024 * 1024
 TEMPLATES[0]['OPTIONS']['context_processors'].append('dashboard.context.navigation')
 TEMPLATES[0]['OPTIONS']['context_processors'].append('submissions.context.student_info')
+TEST_HOST = "operations-broader-dramatically-bush.trycloudflare.com"
+
+ALLOWED_HOSTS = [*ALLOWED_HOSTS, "127.0.0.1", "localhost", TEST_HOST]
+CSRF_TRUSTED_ORIGINS = [
+    *globals().get("CSRF_TRUSTED_ORIGINS", []),
+    f"https://{TEST_HOST}",
+]
